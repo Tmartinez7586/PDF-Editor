@@ -47,7 +47,7 @@ If PDFs still open in Acrobat inside Chrome, open `chrome://extensions` and turn
 - **Fill & Sign**: draw, type or upload a signature
 
 ### Edit the PDF
-- **Edit existing text**: click any text to change it, in the document's own font
+- **Edit existing text**: click any text to change it, in the document's own font. Whole paragraphs rewrap as you type, like in Acrobat
 - **Select, move, replace or delete images** and other objects
 - Select many things at once (drag a box, or Shift/Ctrl+click), then move or delete them together
 - Add text, images, links, headers & footers, watermarks
@@ -104,6 +104,18 @@ Then click **Print**. In Chrome's print window:
 
 **Download label PDF** saves the labels as a PDF you can print later or send to someone.
 
+### Variable-data labels (one label per spreadsheet row)
+
+Print a batch of labels with different names, addresses or SKUs from one design:
+
+1. Open your label design and use **Add text** to place placeholders with column names in double braces, e.g. `{{Name}}`, `{{Address}}`, `{{SKU}}`. You can also edit existing text into a placeholder.
+2. Open **Print labels** and tick **Fill from a spreadsheet**.
+3. Click **Choose spreadsheet…** and pick a CSV or Excel file. The first row must hold the column names.
+4. Optional: pick a quantity column (e.g. `Qty`) to print a different number of copies per row. Rows with 0 are skipped.
+5. Click **Print** or **Download label PDF**.
+
+Column names aren't case-sensitive, and spaces and punctuation are ignored, so `{{first name}}` matches a column called `First_Name`.
+
 ---
 
 ## Keyboard shortcuts
@@ -127,7 +139,8 @@ Then click **Print**. In Chrome's print window:
 
 ## Troubleshooting
 
-- **I don't see a new feature:** press **Ctrl+F5** to refresh, or close and reopen the installed app.
+- **I don't see a new feature:** the editor shows *"A new version is available"* when there's an update; click **Refresh now**. You can also use Menu → **Check for updates**, or press **Ctrl+F5**.
+- **An edited paragraph overlaps the text below:** the paragraph got longer. Shorten it, or switch to Edit, select the text below and drag it down.
 - **PDFs open in Acrobat instead:** see *Make it your default PDF app* above.
 - **Labels print small or cut off:** the printer driver's page size doesn't match the label size (see *Printing labels*).
 - **Labels print with a date/URL at the top:** untick **Headers and footers** in the print window.
@@ -147,6 +160,6 @@ The site is hosted with **GitHub Pages** from the `main` branch (Settings → Pa
 | `tess/` | OCR language data |
 | `icons/`, `manifest.webmanifest`, `sw.js` | Let it install as an app and work offline |
 
-**To update:** go to **Add file → Upload files**, drag in the new files, and click **Commit changes**. Uploading a file with the same name replaces it. The site updates within about a minute.
+**To update:** go to **Add file → Upload files**, drag in the new files, and click **Commit changes**. Uploading a file with the same name replaces it. The site updates within about a minute, and people with the editor open will see a *"new version available"* notice.
 
 Before uploading, delete old copies from Downloads first. Otherwise the browser renames the new download to `index (1).html` and GitHub will add it as a second file instead of replacing `index.html`.
