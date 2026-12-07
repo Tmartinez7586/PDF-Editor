@@ -65,9 +65,16 @@ If PDFs still open in Acrobat inside Chrome, open `chrome://extensions` and turn
 - Fill in existing forms
 - Create form fields (text, checkbox, radio, dropdown, signature)
 
+### Review & compare
+- **Shared review**: send a PDF out for comments, then merge everyone's comments and replies back into one copy
+- **Compare files**: see every word added, removed or changed between two versions, plus changed pictures
+
 ### Convert & export
 - Export to **Word**, **Excel**, **PowerPoint**, text or images
 - **Copy a table**: use the table tool to drag a box around a table, then paste it into Excel or Google Sheets with columns intact
+
+### Batch processing
+- Run the same actions on many PDFs at once: OCR, watermark, page numbers, flatten forms, compress, password
 
 ### Protect & share
 - Add a password or restrict printing and editing
@@ -175,6 +182,43 @@ When you open a signed PDF, a bar at the top says whether each signature is vali
 When the last person signs, a **signature certificate page** is added with every signer, the times and the history. The signer can also seal the finished document with a digital ID.
 
 Your **Requests you sent** list updates when you open a signed copy that comes back to you.
+
+---
+
+## Shared review (comments)
+
+Comments made in this editor stay editable after you save: reopen the file here and you can still move, edit, reply to and delete them. Adobe Acrobat and other readers show them too.
+
+1. Open the **Comments** panel (speech-bubble icon on the right). Click **Commenting as …** once to set your name.
+2. Click **Send for review…**. The editor saves a review copy and opens an email; attach the file for your reviewers.
+3. Reviewers open the PDF in this editor, add comments, reply to existing ones, set a status (Accepted / Rejected / Done), save and send it back.
+4. Open **your** copy and click **Merge reviewers' copies…**, then pick all the returned files. New comments, replies and status changes are added, labelled with each reviewer's name.
+
+---
+
+## Compare files
+
+**All tools → Compare files**. Pick the older and newer versions (either can be the document you have open) and click **Compare**.
+
+The result opens as a marked-up copy of the newer version:
+- **Green** highlight: added words
+- **Yellow** highlight: changed words, with a note saying what they were before
+- **Red** note: deleted words
+- **Orange** box: changed pictures or graphics
+
+The panel on the left lists every change. Click one to jump to it.
+
+---
+
+## Batch process
+
+**All tools → Batch process**:
+
+1. Choose the PDFs, or a whole folder.
+2. Tick what to do: OCR (make scans searchable), watermark, page numbers, flatten form fields, compress and/or password.
+3. Click **Run & save to folder…** to write the results into a folder you pick, or **Run & download zip**.
+
+Add text in *Add to file names* (e.g. `-final`) to keep the originals untouched when saving into the same folder.
 
 ---
 
