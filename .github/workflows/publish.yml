@@ -1,0 +1,72 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack update zips and fix renamed uploads
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          changed=0
+          # 1) Any .zip dropped in the top folder is an update package: unpack it over the site.
+          for z in *.zip; do
+            echo "Unpacking $z"
+            unzip -o -q "$z" -d .
+            git rm -q -- "$z"
+            changed=1
+          done
+          # 2) Browser downloads like "index (1).html" (GitHub stores it as "index_1.html")
+          #    replace the real file. The highest number is the newest upload and wins.
+          for f in *; do
+            [ -f "$f" ] || continue
+            num=$(printf '%s' "$f" | sed -nE 's/^.+( \(([0-9]+)\)|_([0-9]+))\.[A-Za-z0-9]+$/\2\3/p')
+            [ -n "$num" ] || continue
+            target=$(printf '%s' "$f" | sed -E 's/( \([0-9]+\)|_[0-9]+)(\.[A-Za-z0-9]+)$/\2/')
+            case "$target" in
+              index.html|export.js|sw.js|manifest.webmanifest|README.md|label-setups.json) ;;
+              *) continue ;;
+            esac
+            printf '%s\t%s\t%s\n' "$num" "$f" "$target"
+          done | sort -n -k1,1 > /tmp/renames.txt
+          while IFS=$'\t' read -r num f target; do
+            echo "Renaming $f -> $target"
+            mv -f -- "$f" "$target"
+            changed=1
+          done < /tmp/renames.txt
+          if [ "$changed" = 1 ]; then
+            git add -A
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish: unpack update and fix file names"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
