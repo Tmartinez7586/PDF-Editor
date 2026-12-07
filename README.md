@@ -45,12 +45,15 @@ If PDFs still open in Acrobat inside Chrome, open `chrome://extensions` and turn
 - Free-hand drawing, shapes, lines, arrows, text boxes
 - Stamps (Approved, Draft, etc.) and check marks
 - **Fill & Sign**: draw, type or upload a signature
+- **Digital signatures**: sign with a digital ID (certificate) that proves who signed and shows if the PDF was changed. Works in Adobe Acrobat
+- **Request signatures**: send a PDF to one or more people to sign, in order or all at once, with a signature certificate page when everyone's done
 
 ### Edit the PDF
 - **Edit existing text**: click any text to change it, in the document's own font. Whole paragraphs rewrap as you type, like in Acrobat
 - **Select, move, replace or delete images** and other objects
 - Select many things at once (drag a box, or Shift/Ctrl+click), then move or delete them together
 - Add text, images, links, headers & footers, watermarks
+- **Barcodes & QR codes** (QR, Code 128, EAN-13, UPC-A, EAN-8, Code 39, ITF-14) as sharp vector graphics
 - **Redact**: removes the content permanently, not just covers it
 - OCR: make scanned PDFs searchable and editable
 
@@ -114,7 +117,64 @@ Print a batch of labels with different names, addresses or SKUs from one design:
 4. Optional: pick a quantity column (e.g. `Qty`) to print a different number of copies per row. Rows with 0 are skipped.
 5. Click **Print** or **Download label PDF**.
 
-Column names aren't case-sensitive, and spaces and punctuation are ignored, so `{{first name}}` matches a column called `First_Name`.
+Column names aren't case-sensitive, and spaces and punctuation are ignored, so `{{first name}}` matches a column called `First_Name`. Barcodes and QR codes can use placeholders too (e.g. a Code 128 barcode with data `{{SKU}}`).
+
+### Saved label setups
+
+At the top of **Print labels**, pick a setup to fill in every setting at once. Built-in setups cover the Zebra ZD421 (4 × 6 shipping) and the Primera LX3000. Click **Save…** to save your own.
+
+- **Export** saves your setups to a `label-setups.json` file that teammates can **Import**.
+- To give **everyone** the same setups, upload `label-setups.json` to this repository. They then appear under **Team setups** for all users.
+
+---
+
+## Barcodes & QR codes
+
+**All tools → Barcode & QR code** (or Edit → Barcode / QR code). Pick the type, enter the data, click **Place on page**, then click where it goes. Drag the corner to resize. Select it to change the data, type, color or background.
+
+---
+
+## Print production (for print jobs)
+
+**All tools → Print production**:
+
+- **Simulate CMYK print:** previews roughly how colors will look on a coated-paper press. Bright screen colors look duller, as they will on paper. This is an approximation, not a calibrated proof.
+- **Gamut warning:** shows in gray the colors a CMYK press probably can't reproduce.
+- **Show trim, bleed & safe area:** red = trim, blue dashed = bleed, green dotted = safe area (1/8 in inside the trim).
+- **Preflight check:** finds low-resolution images (at your chosen ppi), fonts that aren't embedded, text under 6 pt, missing bleed, RGB images, spot colors, transparency and mixed page sizes. Click **p. N** to jump to the page.
+- **Save print-ready PDF:** adds bleed (1/8 in, 3 mm or 1/4 in), crop marks, trim/bleed boxes and a file-info line for your print shop or cutter.
+
+---
+
+## Digital signatures
+
+**All tools → Digital signatures** (or E-Sign → Sign with digital ID).
+
+1. The first time, click **Create new ID…** and enter your name, email and a password. You can also **Import** an existing `.pfx` / `.p12` ID.
+2. Click **Sign with digital ID…**, enter your password and pick a reason. Then click where the signature should appear, or untick *Show the signature on the page* for an invisible signature.
+3. Choose where to save the signed copy.
+
+When you open a signed PDF, a bar at the top says whether each signature is valid and if the document changed since signing.
+
+- **Back up your ID:** in the ID's **⋯** menu, use **Back up (.pfx)**. IDs are stored in this browser only.
+- **Let others verify you:** use **⋯ → Share certificate (.cer)** and send the file to teammates. They add it under **Trusted people → Add certificate…**, and your signatures then show as verified for them.
+- IDs created here are *self-signed*. Signatures are tamper-evident and show your name, but Acrobat reports the identity as "not verified" unless the reader trusts your certificate.
+
+---
+
+## Request signatures
+
+**All tools → Request signatures** (or E-Sign → Request signatures). No accounts or server are needed: the PDF itself carries the request.
+
+1. **Who needs to sign?** Add each signer's name and email, and choose *in order* or *any order*.
+2. **Add fields:** pick a signer, then a field type (Signature, Initials, Date signed, Full name, Text), then click on the page. Drag to move; drag the corner to resize.
+3. **Send:** enter your name and email and click **Send for signature**. The editor saves the PDF and opens an email for you. Attach the saved file, or use **Share file…** to send it from Outlook or Mail.
+
+**Signers** open the PDF in this editor (the email includes the link) and click **Start signing**. They click each highlighted field, then **Finish signing**. The editor saves their copy and opens an email to the next signer, or back to you.
+
+When the last person signs, a **signature certificate page** is added with every signer, the times and the history. The signer can also seal the finished document with a digital ID.
+
+Your **Requests you sent** list updates when you open a signed copy that comes back to you.
 
 ---
 
@@ -145,6 +205,8 @@ Column names aren't case-sensitive, and spaces and punctuation are ignored, so `
 - **Labels print small or cut off:** the printer driver's page size doesn't match the label size (see *Printing labels*).
 - **Labels print with a date/URL at the top:** untick **Headers and footers** in the print window.
 - **Barcodes won't scan on thermal labels:** use **203 dpi** with **Pure black & white** on.
+- **"Wrong password" when signing:** the digital ID password is the one you chose when creating or exporting the ID. It can't be recovered, so restore from a backup or create a new ID.
+- **A signed PDF shows as invalid after editing:** any change after signing breaks the signature. Sign last.
 
 ---
 
@@ -155,10 +217,11 @@ The site is hosted with **GitHub Pages** from the `main` branch (Settings → Pa
 | File / folder | What it is |
 |---|---|
 | `index.html` | The editor itself |
-| `export.js` | Word / Excel / PowerPoint export |
+| `export.js` | Word / Excel / PowerPoint export and digital signatures |
 | `fonts/` | Fonts used when editing and adding text |
 | `tess/` | OCR language data |
 | `icons/`, `manifest.webmanifest`, `sw.js` | Let it install as an app and work offline |
+| `label-setups.json` *(optional)* | Team label setups, exported from Print labels |
 
 **To update:** go to **Add file → Upload files**, drag in the new files, and click **Commit changes**. Uploading a file with the same name replaces it. The site updates within about a minute, and people with the editor open will see a *"new version available"* notice.
 
