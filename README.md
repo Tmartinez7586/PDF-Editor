@@ -73,6 +73,10 @@ If PDFs still open in Acrobat inside Chrome, open `chrome://extensions` and turn
 - Export to **Word**, **Excel**, **PowerPoint**, text or images
 - **Copy a table**: use the table tool to drag a box around a table, then paste it into Excel or Google Sheets with columns intact
 
+### Print shop tools
+- **Gang sheets & tiling**: fit many designs on a sheet or roll with cut marks, or split a poster across smaller sheets
+- **Customer proofs**: send a proof; the customer approves or requests changes, and you get it back with an approval page
+
 ### Batch processing
 - Run the same actions on many PDFs at once: OCR, watermark, page numbers, flatten forms, compress, password
 
@@ -219,6 +223,42 @@ The panel on the left lists every change. Click one to jump to it.
 3. Click **Run & save to folder…** to write the results into a folder you pick, or **Run & download zip**.
 
 Add text in *Add to file names* (e.g. `-final`) to keep the originals untouched when saving into the same folder.
+
+---
+
+## Gang sheets & tiling
+
+**All tools → Gang sheets & tiling**.
+
+**Gang sheet / step & repeat**
+1. Pick a sheet (Letter to 13 × 19 in, A4/A3, or a roll 24–60 in wide), plus margin and gap.
+2. Choose the pages to use and how many copies of each.
+   - *Fill the sheet* puts as many copies of one design as will fit.
+   - *Rotate designs* turns them when that fits more.
+   - *Include 1/8 in bleed* keeps the artwork past the cut line, if the file has it.
+3. Click **Create gang sheet**. It opens in a new tab, ready to print or save, with cut marks. The message shows how much material is used, and for rolls the length needed.
+
+Designs stay sharp: nothing is turned into pictures.
+
+**Tile a poster**: prints a big page across smaller sheets. Enter the printed width (e.g. 24 in), the paper and the overlap. Each sheet gets an overlap guide and a label (A1, A2, …) so you can line them up.
+
+---
+
+## Customer proofs
+
+**All tools → Customer proofs**.
+
+1. Fill in the job name, job number (optional), customer name and email. Your name, company and email are remembered.
+2. Leave *Mark every page "PROOF"* ticked so the proof can't be printed as final art.
+3. Click **Send proof**. The editor saves the proof and opens an email to the customer; attach the file.
+
+The customer opens it in this editor (the email has the link and instructions) and either:
+- clicks **Approve**, confirms they've checked it and enters their name, or
+- adds comments on the pages and clicks **Request changes** with a description.
+
+Either way they get a file to send back, with an extra page showing the decision, their name, the time and all comments.
+
+Open the returned file to see the result in the bar at the top. **Proofs you sent** in the panel tracks every job: Waiting, Approved or Changes. It also has a **Remind** button.
 
 ---
 
