@@ -223,6 +223,8 @@ The site is hosted with **GitHub Pages** from the `main` branch (Settings → Pa
 | `icons/`, `manifest.webmanifest`, `sw.js` | Let it install as an app and work offline |
 | `label-setups.json` *(optional)* | Team label setups, exported from Print labels |
 
-**To update:** go to **Add file → Upload files**, drag in the new files, and click **Commit changes**. Uploading a file with the same name replaces it. The site updates within about a minute, and people with the editor open will see a *"new version available"* notice.
+**To update:** you'll get a single file called `pdf-editor-update.zip`. Go to **Add file → Upload files**, drag the zip in and click **Commit changes**. That's it. The *Publish site* action (in the **Actions** tab) unpacks it, removes the zip and publishes the site in about a minute. People with the editor open then see a *"new version available"* notice.
 
-Before uploading, delete old copies from Downloads first. Otherwise the browser renames the new download to `index (1).html` and GitHub will add it as a second file instead of replacing `index.html`.
+- The zip's name doesn't matter, so `pdf-editor-update (1).zip` works too.
+- If you upload single files instead and the browser renames them (e.g. `index (1).html`, which GitHub stores as `index_1.html`), the action renames them back automatically.
+- If a publish fails, open the **Actions** tab, click the failed run and use **Re-run jobs**.
